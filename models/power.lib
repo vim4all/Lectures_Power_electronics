@@ -1,0 +1,28 @@
+* ============================================================================
+*  Навчальні моделі силових приладів (узагальнені, не моделі виробників)
+* ============================================================================
+* --- Ідеалізовані ключі: керування 0/1 В -------------------------------------
+.MODEL SW_IDEAL SW (RON=1m  ROFF=1MEG VT=0.5 VH=0)
+.MODEL SW_10M   SW (RON=10m ROFF=1MEG VT=0.5 VH=0)
+.MODEL SW_50M   SW (RON=50m ROFF=1MEG VT=0.5 VH=0)
+.MODEL SW_200M  SW (RON=200m ROFF=1MEG VT=0.5 VH=0)
+* --- Діоди ---------------------------------------------------------------------
+* майже ідеальний (спад ~10 мВ), Шотткі 60 В, ультрашвидкий 600 В, мережевий 1000 В, SiC Шотткі 650 В
+.MODEL D_IDEAL  D (IS=1e-6 N=0.02 RS=1m)
+.MODEL D_SCHOTTKY D (IS=2e-6 N=1.03 RS=12m BV=60 IBV=1m CJO=400p VJ=0.5 M=0.45)
+.MODEL D_FAST   D (IS=2e-9 N=1.9 RS=25m BV=600 IBV=10u CJO=60p VJ=0.7 M=0.45 TT=35n)
+.MODEL D_LINE   D (IS=1e-9 N=1.8 RS=20m BV=1000 IBV=5u CJO=40p VJ=0.7 M=0.45 TT=4u)
+.MODEL D_SIC    D (IS=1e-15 N=1.05 RS=45m BV=650 IBV=10u CJO=350p VJ=1.0 M=0.45)
+* --- МДН-транзистори (вбудована в ngspice модель VDMOS), виводи D G S -----------
+.MODEL NMOS_100V VDMOS (NCHAN VTO=3.2 KP=60 RD=12m RS=4m RG=3 LAMBDA=0.003 CGDMAX=900p CGDMIN=40p A=0.4 CGS=1.6n CJO=700p VJ=0.8 M=0.45 IS=1e-11 N=1.1 RB=6m TT=80n BV=100)
+.MODEL NMOS_650V VDMOS (NCHAN VTO=4 KP=20 RD=80m RS=10m RG=4 LAMBDA=0.002 CGDMAX=800p CGDMIN=8p A=0.4 CGS=1.7n CJO=1.5n VJ=0.8 M=0.6 IS=1e-11 N=1.1 RB=10m TT=300n BV=650)
+.MODEL NMOS_SIC  VDMOS (NCHAN VTO=3 KP=8 RD=50m RS=5m RG=5 LAMBDA=0.002 CGDMAX=120p CGDMIN=6p A=0.4 CGS=1.0n CJO=700p VJ=2 M=0.5 IS=1e-25 N=2.2 RB=30m TT=10n BV=1200)
+* --- Узагальнений IGBT 600 В, виводи C G E
+.SUBCKT IGBT_GEN C G E
+M1 B G E E MIG
+Q1 E B C QPIG
+CGE G E 1.2n
+CGC G B 60p
+.MODEL MIG NMOS (LEVEL=1 VTO=5.5 KP=4 LAMBDA=0.002)
+.MODEL QPIG PNP (IS=1e-12 BF=0.6 BR=0.1 TF=250n CJE=1n CJC=150p VJC=0.8 MJC=0.5 RB=0.2 RC=0.02)
+.ENDS IGBT_GEN

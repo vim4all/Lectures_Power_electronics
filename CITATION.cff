@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+type: software
+title: "Основи силової електроніки (Fundamentals of Power Electronics)"
+abstract: "15 interactive lectures and 4 lab works on power electronics, in Jupyter notebooks, in Ukrainian. Topics: power switches and losses, magnetics and capacitors, linear regulators, DC-DC converters, control, isolated and resonant converters, rectifiers and power factor correction, inverters, multilevel converters, AC-AC converters, converter design."
+authors:
+  - family-names: Pakhaliuk
+    given-names: Bohdan
+    orcid: "https://orcid.org/0000-0002-2303-5084"
+    affiliation: "Chernihiv Polytechnic National University"
+license: CC-BY-4.0
+repository-code: "https://github.com/vim4all/Lectures_Power_electronics"
+keywords:
+  - "power electronics"
+  - "DC-DC converters"
+  - "rectifiers"
+  - "inverters"
+  - "power factor correction"
+  - "SPICE"
+  - "Jupyter"
+  - "PySpice"
+  - "Ukrainian"

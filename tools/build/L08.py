@@ -49,9 +49,12 @@ def hop(d, x, y, horizontal=False, r=0.2):
     """Перехрещення проводів без з'єднання: дужка радіуса r замість відрізка вертикального (горизонтального) проводу."""
     ph = np.linspace(-np.pi/2, np.pi/2, 15); e = elm.Element(); p, q = r*np.sin(ph), r*np.cos(ph)
     e.segments.append(Segment(list(zip(p, q)) if horizontal else list(zip(q, p)))); d.add(e.at((x, y)).theta(0))
-def fet(d, x, y, label=None, gate=None, color='black'):
-    """МДН-ключ: витік у точці (x, y), стік у (x, y + 2.2), затвор ліворуч."""
-    d.add(MosfetD().at((x, y)).anchor('source').theta(0).color(color))
+def fet(d, x, y, label=None, gate=None, color='black', ptype=False):
+    """МДН-ключ: витік у точці (x, y), стік у (x, y + 2.2), затвор ліворуч; ptype — p-канальний (анод діода — стік)."""
+    q = Mosfet(ptype=True) if ptype else MosfetD()
+    if ptype:
+        for path in ([(1.5, .8), (2.05, .8), (2.05, .2)], [(1.5, -.8), (2.05, -.8), (2.05, -.2)], [(1.85, -.2), (2.25, -.2)], [(1.85, .2), (2.25, .2), (2.05, -.2), (1.85, .2)]): q.segments.append(Segment(path))
+    d.add(q.at((x, y)).anchor('source').theta(0).color(color))
     if label: txt(d, x + 0.8, y + 1.1, label, halign='left', valign='center')
     if gate: txt(d, x - 1.65, y + 1.1, gate, halign='right', valign='center')
 '''
@@ -594,12 +597,14 @@ if SCHEMDRAW_AVAILABLE:
         winding(d, 3.2, 3.8, 5.8, 'L', '$N_1$'); wire(d, (3.2, 3.8), (3.2, 2.2)); fet(d, 3.2, 0, '$VT_1$', '$u_{З1}$')
         core(d, 3.8, 3.8, 5.8); winding(d, 4.4, 3.8, 5.8, 'R', '$N_2$')
         wire(d, (3.2, 3), (6.4, 3), (6.4, 2.9)); part(d, elm.Capacitor(), (6.4, 2.9), (6.4, 2.2)); txt(d, 6.9, 2.55, '$C_з$', halign='left', valign='center')
-        fet(d, 6.4, 0, '$VT_2$'); txt(d, 4.8, 1.45, '$u_{З2}$', halign='center')
+        fet(d, 6.4, 0, '$VT_2$', ptype=True); txt(d, 4.8, 1.45, '$u_{З2}$', halign='center')
         part(d, elm.Diode(), (4.4, 5.8), (7.6, 5.8), '$VD_1$'); dots(d, (7.6, 5.8), (7.6, 3.8)); part(d, elm.Diode(), (7.6, 3.8), (7.6, 5.8)); txt(d, 7.15, 4.8, '$VD_2$', halign='right', valign='center')
         part(d, elm.Inductor(), (7.6, 5.8), (10, 5.8), '$L$'); wire(d, (10, 5.8), (12, 5.8)); wire(d, (4.4, 3.8), (12, 3.8)); dots(d, (10, 5.8), (10, 3.8))
         part(d, elm.Capacitor(), (10, 5.8), (10, 3.8)); txt(d, 9.5, 4.8, '$C$', halign='right', valign='center'); part(d, elm.Resistor(), (12, 5.8), (12, 3.8)); txt(d, 12.4, 4.8, '$R_н$', halign='left', valign='center')
 ''')
 nb.md(r'''
+Транзистор $VT_2$ на цій схемі **p-канальний**: його витік з'єднано зі спільним проводом, а відкриває його від'ємна напруга затвор–витік. Після вимикання $VT_1$ струм намагнічування тече через $C_з$ і внутрішній діод $VT_2$ до спільного проводу, тому $VT_2$ відкривається майже за нульової напруги. Внутрішній діод n-канального транзистора з витоком на спільному проводі цей струм не пропустив би; n-канальний ключ ставлять витоком до стоку $VT_1$, і тоді йому потрібен драйвер із «плаваючим» живленням.
+
 Переваги: немає обмеження $D < 0{,}5$, напруга ключа нижча (для $D = 0{,}45$ — $1{,}82U_{вх}$ замість $2U_{вх}$, і без «сходинки»), енергія розсіювання не розсіюється, осердя працює **двополярно** (середнє $i_м$ близьке до нуля). Додатково $i_м$ може розряджати ємність ключа перед його вмиканням — це вже м'яка комутація (Лекція 9). Ціна — другий ключ із драйвером і точний «мертвий час».
 
 ### ⚙️ PySpice: два способи розмагнічування <a class="anchor" id="spice-fw"></a>
@@ -873,7 +878,7 @@ Ls_d = 0.01*Lmu_d;  Uc_d = 160.0;  P_c = 0.5*Ls_d*Ipk_d**2*f_d*Uc_d/(Uc_d - Ur_d
 print(f'1) n = 1/{N12}, U_відб = {Ur_d:.0f} В')
 print(f'2) D_max = {Dmax:.3f} (250 В), D_ном = {Dnom:.3f} (310 В)')
 print(f'3) I_м = {Imu:.3f} А, L_м ≥ {L_calc*1e3:.2f} мГн → 1,4 мГн; ΔI_м = {dI_d:.3f} А, I_VT.max = {Ipk_d:.2f} А')
-print(f'4) N1 ≥ {N1_min:.0f} → {N1}, N2 = {N2}; зазор {gap*1e3:.2f} мм; B_max = {Bpk:.2f} Тл')
+print(f'4) N1 ≈ {N1_min:.1f} → {N1}, N2 = {N2}; зазор {gap*1e3:.2f} мм; B_max = {Bpk:.2f} Тл')
 print(f'5) I_VT.діюч = {Irms_q:.2f} А; U_VD = {Ud_rev:.0f} В → діод Шотткі на 100 В і більше; I_VD.діюч = {Id_rms:.2f} А')
 print(f'   C ≥ {C_min*1e6:.0f} мкФ, ESR ≤ {ESR_max*1e3:.1f} мОм, I_C.діюч = {Ic_rms:.2f} А')
 print(f'   снабер (Lσ = {Ls_d*1e6:.0f} мкГн, 1 %): P = {P_c:.2f} Вт, R = {Rc_d/1e3:.1f} кОм, C ≥ {Cc_d*1e9:.0f} нФ; U_VT.max = {Uimax + Uc_d:.0f} В')

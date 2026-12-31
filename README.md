@@ -9,6 +9,7 @@
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_Power_electronics/HEAD)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_Power_electronics)
 [![PDF](https://img.shields.io/badge/PDF-завантажити-B31B1B?logo=adobeacrobatreader&logoColor=white)](https://github.com/vim4all/Lectures_Power_electronics/releases/latest)
+[![Відеолекції](https://img.shields.io/badge/Відеолекції-15-FF0000?logo=youtube&logoColor=white)](https://vim4all.github.io/video/power/)
 [![Check notebooks](https://github.com/vim4all/Lectures_Power_electronics/actions/workflows/notebooks.yml/badge.svg)](https://github.com/vim4all/Lectures_Power_electronics/actions/workflows/notebooks.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-F37626?logo=jupyter&logoColor=white)
@@ -25,6 +26,8 @@
 > **Topics:** power switches and losses, inductors, transformers and capacitors, linear regulators, buck, boost and SEPIC converters, control, isolated and resonant converters, rectifiers and PFC, inverters, multilevel and matrix converters, converter design.
 >
 > **Inside:** derivations with worked examples, schematics drawn with SchemDraw, interactive plots, and SPICE simulation in PySpice + ngspice compared with the formulas. The notebooks are free to reuse under [CC BY 4.0](LICENSE).
+>
+> **Video:** [15 video lectures](https://vim4all.github.io/video/power/) in Ukrainian, with chapters.
 
 **Викладач:** Пахалюк Богдан Петрович, доктор філософії
 
@@ -36,6 +39,7 @@
 
 Кожна лекція — окремий Jupyter-зошит, який можна відкрити й виконати незалежно від інших.
 
+- 🎬 **[Відеолекції](https://vim4all.github.io/video/power/)**: 15 відео з розділами, посилання є і в таблиці змісту нижче
 - 📖 **Теорія** з виведенням формул, схемами заміщення для кожного стану ключів і розв'язаними прикладами
 - 🔌 **Схеми**, побудовані кодом у [SchemDraw](https://schemdraw.readthedocs.io/) з умовними позначеннями за ДСТУ
 - 🔬 **Інтерактивні графіки**: змінюйте параметри повзунками й одразу бачте результат

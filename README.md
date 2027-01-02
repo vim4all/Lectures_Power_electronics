@@ -4,8 +4,6 @@
 
 **Інтерактивний конспект лекцій і лабораторні роботи українською мовою**
 
-Національний університет «Чернігівська політехніка»
-
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_Power_electronics/HEAD)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_Power_electronics)
 [![PDF](https://img.shields.io/badge/PDF-завантажити-B31B1B?logo=adobeacrobatreader&logoColor=white)](https://github.com/vim4all/Lectures_Power_electronics/releases/latest)
@@ -21,7 +19,7 @@
 ---
 
 > [!NOTE]
-> **🇬🇧 In English: Fundamentals of Power Electronics.** 15 interactive lectures and 4 lab works in Jupyter notebooks, taught in Ukrainian at Chernihiv Polytechnic National University by Bohdan Pakhaliuk, PhD.
+> **🇬🇧 In English: Fundamentals of Power Electronics.** 15 interactive lectures and 4 lab works in Jupyter notebooks, taught in Ukrainian by Bohdan Pakhaliuk, PhD.
 >
 > **Topics:** power switches and losses, inductors, transformers and capacitors, linear regulators, buck, boost and SEPIC converters, control, isolated and resonant converters, rectifiers and PFC, inverters, multilevel and matrix converters, converter design.
 >
@@ -288,7 +286,7 @@ tools/regenerate_pdfs.py   експорт зошитів у PDF
 
 ## 📝 Як цитувати
 
-> Пахалюк Б. П. Основи силової електроніки : інтерактивний конспект лекцій і лабораторні роботи. Чернігів : НУ «Чернігівська політехніка», 2026.
+> Пахалюк Б. П. Основи силової електроніки : інтерактивний конспект лекцій і лабораторні роботи. 2026.
 
 Файл [`CITATION.cff`](CITATION.cff) містить ті самі дані для GitHub.
 
@@ -300,6 +298,6 @@ tools/regenerate_pdfs.py   експорт зошитів у PDF
 
 <div align="center">
 
-*Конспект підготовлено: [Пахалюк Богдан Петрович](https://vim4all.github.io), НУ «Чернігівська політехніка»*
+*Конспект підготовлено: [Пахалюк Богдан Петрович](https://vim4all.github.io)*
 
 </div>
